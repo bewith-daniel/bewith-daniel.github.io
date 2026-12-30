@@ -2026,6 +2026,25 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
 @media (max-width: 600px) { .cover-meta span { white-space: normal; } }
 
 .page .ch-part p { text-align: center; }
+/* ── 『이름을 찍다』 표지 상단 부제 가독성 음영 (스탠드 불빛 위) ── */
+#library .book[data-key="namestamp"] .bk-cover::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 46%;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 2px 4px 0 0;
+  background:
+    radial-gradient(64% 36% at 22% 25%, rgba(4, 5, 9, 0.62) 0%, rgba(4, 5, 9, 0.38) 55%, rgba(4, 5, 9, 0) 100%),
+    linear-gradient(180deg, rgba(5, 6, 11, 0.78) 0%, rgba(5, 6, 11, 0.68) 16%, rgba(5, 6, 11, 0.56) 24%, rgba(5, 6, 11, 0.30) 33%, rgba(5, 6, 11, 0) 46%);
+}
+#library .book[data-key="namestamp"] .bk-type { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.88), 0 0 3px rgba(0, 0, 0, 0.65); }
+#library .book[data-key="namestamp"] .bk-sub {
+  color: #f6ecd8;
+  font-weight: 600;
+  text-shadow: 0 1px 7px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.85);
+}
 </style>
 </head>
 <body>
