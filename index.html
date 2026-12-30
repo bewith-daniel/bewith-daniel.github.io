@@ -2234,7 +2234,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
 
   var S = {
     w: null, ci: 0, frac: 0, chrome: true, read: false,
-    theme: 'paper', fsm: 'md', libScroll: 0, filter: 'all', soriEn: false
+    theme: 'paper', fsm: 'md', libScroll: 0, filter: 'all', enView: false
   };
   var saveTimer = null;
   var suppressClick = 0;
@@ -2523,7 +2523,11 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     }
   };
 
-  var EN_EDITION = { sori: true };
+  var EN_EDITION = { sori: true, badak: true };
+  var EN_SPECS = {
+    sori: { file: 'sori-en.js', global: '__SG_SORI_EN' },
+    badak: { file: 'badak-en.js', global: '__SG_BADAK_EN' }
+  };
 
   function coverCard(key, attrs, aria, pct) {
     var c = COVERS[key];
@@ -2667,7 +2671,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     var h = '<div class="cover-bar">' +
       '<button class="icon-btn" data-act="back-lib" aria-label="\uC11C\uC7AC">' + ICO.back + '</button>' +
       '<span style="flex:1 1 auto"></span>' +
-      (w.id === 'sori' ? langToggleHTML(false) : '') +
+      (EN_EDITION[w.id] ? langToggleHTML(false) : '') +
       '<button class="icon-btn" data-act="toc" aria-label="\uCC28\uB840">' + ICO.toc + '</button>' +
       '<button class="icon-btn" data-act="settings" aria-label="\uC124\uC815" style="font-family:var(--serif);font-size:14px">Aa</button>' +
       '</div>' +
@@ -2716,7 +2720,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     if (!w) return;
     var lib = $('library');
     if (lib.classList.contains('on')) S.libScroll = lib.scrollTop;
-    if (id === 'sori') S.soriEn = false;
+    if (EN_EDITION[id]) S.enView = false;
     showCoverOf(w);
     if (id === 'munteok1' || id === 'munteok2') mEnsure(id);
   }
@@ -2763,7 +2767,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
   }
 
   function openReader(id, ci, frac) {
-    var w = (id === 'sori' && S.soriEn && SORI.work) ? SORI.work : workById(id);
+    var w = (S.enView && EN_EDITION[id] && EN_BY_ID[id]) ? EN_BY_ID[id] : workById(id);
     if (!w) return;
     S.w = w;
     S.read = true;
@@ -2786,7 +2790,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     body.innerHTML = headHTML(w, S.ci) + paras + finHTML(w, S.ci);
     if (body.classList) body.classList.toggle('en', isEnWork(w));
     body.setAttribute('lang', isEnWork(w) ? 'en' : 'ko');
-    if ($('rd-lang')) $('rd-lang').innerHTML = (w.id === 'sori') ? langToggleHTML(isEnWork(w)) : '';
+    if ($('rd-lang')) $('rd-lang').innerHTML = EN_EDITION[w.id] ? langToggleHTML(isEnWork(w)) : '';
     if (restore) {
       var max = sc.scrollHeight - sc.clientHeight;
       sc.scrollTop = max > 0 ? max * S.frac : 0;
@@ -2870,7 +2874,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
         c = w.chs[i];
         var curEn = i === markCi;
         h.push('<button class="toc-i toc-en' + (curEn ? ' cur' : '') + '" data-act="jump" data-ci="' + i + '">' +
-          '<span><em class="toc-k">' + esc(c.g) + '</em>' + esc(c.t) + '</span>' + (curEn ? '<i>' + esc(tagText) + '</i>' : '') + '</button>');
+          '<span>' + (c.g ? '<em class="toc-k">' + esc(c.g) + '</em>' : '') + esc(c.t) + '</span>' + (curEn ? '<i>' + esc(tagText) + '</i>' : '') + '</button>');
       }
       $('toc-body').innerHTML = h.join('');
       $('toc-title').textContent = 'Contents';
@@ -2988,7 +2992,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     else if (act === 'nsopen') { nsOpen(); }
     else if (act === 'nsresume') { nsResume(); }
     else if (act === 'resume') {
-      if (id === 'sori') S.soriEn = false;
+      if (EN_EDITION[id]) S.enView = false;
       var w = workById(id), p = w ? getPos(w) : null;
       if (w && p) openReader(id, p.c, p.f); else if (w) openReader(id, 0, 0);
     }
@@ -3007,7 +3011,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       savePos();
       if (S.w && S.w.lang === 'en') showCoverOf(S.w); else openWork(S.w.id);
     }
-    else if (act === 'lang') { setSoriLang(node.getAttribute('data-v')); }
+    else if (act === 'lang') { setEnLang(node.getAttribute('data-v')); }
     else if (act === 'toc') { openToc(); }
     else if (act === 'close-sheet') { closeSheets(); }
     else if (act === 'jump') { closeSheets(); jumpTo(parseInt(node.getAttribute('data-ci'), 10) || 0); }
@@ -4444,47 +4448,48 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
   }
 
   /* ============================================================
-     『소리』 영문판 The Sound — KO | EN 전환 (영문 본문은 EN 을 누를 때만 불러온다)
+     KO | EN 전환 — 작품별 영문판 로더 (EN_SPECS / EN_EDITION)
+     영문 본문은 EN 을 누를 때만 불러온다.
      ============================================================ */
-  var SORI = { data: null, work: null, loading: null, font: false, words: 0 };
+  var EN_BY_ID = {}, EN_LOADING = {}, EN_FONT = false, EN_FONT_ID = 'en-serif-font';
 
-  function soriEnFont() {
-    if (SORI.font || document.getElementById('sori-en-font')) return;
-    SORI.font = true;
+  function enFont() {
+    if (EN_FONT || document.getElementById(EN_FONT_ID)) return;
+    EN_FONT = true;
     try {
       var l = document.createElement('link');
-      l.id = 'sori-en-font';
+      l.id = EN_FONT_ID;
       l.rel = 'stylesheet';
       l.href = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap';
       (document.head || document.documentElement).appendChild(l);
     } catch (e) {}
   }
 
-  function soriEnEnsure() {
-    if (SORI.work) return Promise.resolve(SORI.work);
-    if (SORI.loading) return SORI.loading;
-    SORI.loading = loadScript('sori-en.js').then(function () {
-      var D = (typeof window !== 'undefined') ? window.__SG_SORI_EN : null;
-      if (!D || !D.chapters || !D.chapters.length) throw new Error('sori-en chunk missing');
-      var ko = workById('sori'), chs = [], chars = 0, words = 0, i, j, p;
+  function enEnsure(id) {
+    if (EN_BY_ID[id]) return Promise.resolve(EN_BY_ID[id]);
+    if (EN_LOADING[id]) return EN_LOADING[id];
+    var spec = EN_SPECS[id];
+    if (!spec) return Promise.reject(new Error('no EN edition spec: ' + id));
+    EN_LOADING[id] = loadScript(spec.file).then(function () {
+      var D = (typeof window !== 'undefined') ? window[spec.global] : null;
+      if (!D || !D.chapters || !D.chapters.length) throw new Error(id + '-en chunk missing');
+      var ko = workById(id), chs = [], chars = 0, words = 0, i, j, p;
       for (i = 0; i < D.chapters.length; i++) {
         var c = D.chapters[i];
-        chs.push({ g: c.k, gsub: '', t: c.t, sub: '', kind: 'chapter', p: c.p });
+        chs.push({ g: c.k || '', gsub: '', t: c.t || '', sub: '', kind: 'chapter', p: c.p });
         for (j = 0; j < c.p.length; j++) { p = c.p[j]; chars += p.length; words += p.split(/\s+/).length; }
       }
-      SORI.data = D;
-      SORI.words = words;
-      SORI.work = {
-        id: 'sori', en: '', lang: 'en', title: D.title || 'The Sound', short: D.title || 'The Sound',
+      EN_BY_ID[id] = {
+        id: id, en: '', lang: 'en', title: D.title || (ko ? ko.en : id), short: D.title || (ko ? ko.en : id),
         sub: '', spine: ko ? ko.spine : '#3f5f8a', accent: ko ? ko.accent : '#9db8dd',
         order: ko ? ko.order : 4, tag: 'Short story \u00B7 Complete', desc: '', note: '', pages: 0,
-        chars: chars, unit: 'chapter', chs: chs
+        chars: chars, unit: 'chapter', chs: chs, words: words, author: D.author || 'Daniel N. Park'
       };
-      soriEnFont();
-      return SORI.work;
+      enFont();
+      return EN_BY_ID[id];
     });
-    SORI.loading.then(null, function () { SORI.loading = null; });
-    return SORI.loading;
+    EN_LOADING[id].then(null, function () { EN_LOADING[id] = null; });
+    return EN_LOADING[id];
   }
 
   function langToggleHTML(en) {
@@ -4496,15 +4501,15 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
   }
 
   function coverEnHTML(w, pos) {
-    var D = SORI.data || {}, ko = workById('sori');
+    var ko = workById(w.id);
     var pct = pos ? pctOf(w, pos.c, pos.f) : 0;
-    var words = SORI.words || 0;
+    var words = w.words || 0;
     var wfmt = String(words).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     var min = Math.max(1, Math.round(words / 220));
     var chs = '', i;
     for (i = 0; i < w.chs.length; i++) {
       chs += '<button type="button" class="en-ch" data-act="read" data-ci="' + i + '" data-f="0">' +
-        '<span class="ec-no">' + esc(w.chs[i].g) + '</span>' +
+        (w.chs[i].g ? '<span class="ec-no">' + esc(w.chs[i].g) + '</span>' : '') +
         '<span class="ec-t">' + esc(w.chs[i].t) + '</span></button>';
     }
     return '<div class="cover-bar">' +
@@ -4518,9 +4523,9 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       '<div class="plate en" style="--sp:' + w.spine + '">' +
         '<p class="p-kicker">Short Story \u00B7 Complete</p>' +
         '<h1 class="p-t" lang="en">' + esc(w.title) + '</h1>' +
-        '<p class="p-e" lang="ko">' + esc(ko ? ko.title : '\uC18C\uB9AC') + '</p>' +
+        '<p class="p-e" lang="ko">' + esc(ko ? ko.title : '') + '</p>' +
         '<div class="p-rule"></div>' +
-        '<p class="p-a" lang="en">' + esc(D.author || 'Daniel N. Park') + '</p>' +
+        '<p class="p-a" lang="en">' + esc(w.author || 'Daniel N. Park') + '</p>' +
         '<span class="stamp">\u5B8C</span>' +
       '</div>' +
 
@@ -4559,19 +4564,19 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     show('cover');
   }
 
-  function setSoriLang(v) {
+  function setEnLang(v) {
     var w = S.w;
-    if (!w || w.id !== 'sori') return;
-    var en = (v === 'en');
+    if (!w || !EN_EDITION[w.id]) return;
+    var id = w.id, en = (v === 'en');
     if ((w.lang === 'en') === en) return;
     var inReader = $('reader').classList.contains('on');
     var ci = S.ci, frac = S.frac;
     if (S.read) savePos();
     var apply = function () {
-      S.soriEn = en;
+      S.enView = en;
+      var nw = en ? EN_BY_ID[id] : workById(id);
+      if (!nw) return;
       if (inReader) {
-        var nw = en ? SORI.work : workById('sori');
-        if (!nw) return;
         S.w = nw;
         S.read = true;
         S.ci = Math.max(0, Math.min(nw.chs.length - 1, ci));
@@ -4579,12 +4584,12 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
         renderChapter(true);
         savePos();
       } else if ($('cover').classList.contains('on')) {
-        showCoverOf(en ? SORI.work : workById('sori'));
+        showCoverOf(nw);
       } else {
-        S.w = en ? SORI.work : workById('sori');
+        S.w = nw;
       }
     };
-    if (en && !SORI.work) soriEnEnsure().then(apply, function () {});
+    if (en && !EN_BY_ID[id]) enEnsure(id).then(apply, function () {});
     else apply();
   }
 
