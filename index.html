@@ -2524,7 +2524,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     }
   };
 
-  var EN_EDITION = { sori: true, badak: true, yeseuga: true, goyohan: true, cheondeung: true, uisim: true, chodanpyeon50: true };
+  var EN_EDITION = { sori: true, badak: true, yeseuga: true, goyohan: true, cheondeung: true, uisim: true, chodanpyeon50: true, munteok1: true };
   var EN_SPECS = {
     sori: { file: 'sori-en.js', global: '__SG_SORI_EN' },
     badak: { file: 'badak-en.js', global: '__SG_BADAK_EN' },
@@ -2532,7 +2532,8 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     goyohan: { file: 'goyohan-en.js', global: '__SG_GOYOHAN_EN' },
     cheondeung: { file: 'cheondeung-en.js', global: '__SG_CHEONDEUNG_EN' },
     uisim: { file: 'uisim-en.js', global: '__SG_UISIM_EN' },
-    chodanpyeon50: { file: 'chodanpyeon50-en.js', global: '__SG_CHODANP50_EN' }
+    chodanpyeon50: { file: 'chodanpyeon50-en.js', global: '__SG_CHODANP50_EN' },
+    munteok1: { file: 'munteok1-en.js', global: '__SG_MUNTEOK1_EN' }
   };
 
   function coverCard(key, attrs, aria, pct) {
@@ -2757,9 +2758,9 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       h += '<button class="btn primary" data-act="next">' + (en ? 'Next chapter \u00B7 ' : '\uB2E4\uC74C \uC7A5 \u00B7 ') + esc(w.chs[ci + 1].t) + '</button>';
     }
     h += '<button class="btn ghost" data-act="toc" style="margin-top:9px">' + (en ? 'Contents' : '\uCC28\uB840 \uBCF4\uAE30') + '</button>';
-    if (w.id === 'munteok1') {
+    if (w.id === 'munteok1' && !en) {
       h += '<button class="btn ghost" data-act="mref" data-tab="notes" style="margin-top:9px">레퍼런스 · 미주 208개 · 해설 · 고증 · 참고문헌</button>';
-    } else if (w.id === 'munteok2') {
+    } else if (w.id === 'munteok2' && !en) {
       h += '<button class="btn ghost" data-act="mref" data-tab="notes" style="margin-top:9px">레퍼런스 · 미주 468개 · 해설 · 고증 · 참고문헌</button>';
     }
     h += '</div>';
@@ -2774,7 +2775,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     S.ci = Math.max(0, Math.min(w.chs.length - 1, ci || 0));
     S.frac = frac || 0;
     show('reader');
-    if (id === 'munteok1' || id === 'munteok2') mEnsure(id);
+    if ((id === 'munteok1' || id === 'munteok2') && !S.enView) mEnsure(id);
     renderChapter(true);
   }
 
@@ -2783,7 +2784,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     var sc = $('reader');
     var body = $('rd-page');
     var paras;
-    if ((w.id === 'munteok1' || w.id === 'munteok2') && mRef(w.id)) paras = mParasHTML(w.chs[S.ci].p, S.ci, w.id);
+    if ((w.id === 'munteok1' || w.id === 'munteok2') && !isEnWork(w) && mRef(w.id)) paras = mParasHTML(w.chs[S.ci].p, S.ci, w.id);
     else if (w.id === 'yeseuga') paras = yParasHTML(w.chs[S.ci].p);
     else if (w.id === 'namestamp') paras = nsParasHTML(w.chs[S.ci].p, w.chs[S.ci].kind);
     else paras = parasHTML(w.chs[S.ci].p);
