@@ -1535,6 +1535,337 @@ button:focus:not(:focus-visible) { outline: none; }
 /* 닫힌 시트 패널의 그림자가 화면 아래쪽에 비치지 않게 */
 .sheet:not(.on) .panel { box-shadow: none; }
 
+/* ============================================================
+   서점 매대 — 서재 첫 화면 전용 (어두운 월넛 서재)
+   ============================================================ */
+#library {
+  --bg: #191410;
+  --bg2: #211a14;
+  --card: rgba(44, 34, 25, 0.78);
+  --plate: #241c15;
+  --ink: #f1e7d4;
+  --ink2: #d2c1a4;
+  --muted: #a8967c;
+  --line: rgba(226, 200, 154, 0.20);
+  --accent: #dda863;
+  --bar: rgba(24, 19, 15, 0.94);
+  --grain: rgba(255, 232, 196, 0.028);
+  --grain2: rgba(255, 232, 196, 0.018);
+  --meta-h: 52px;
+  padding: calc(30px + var(--top)) 0 calc(46px + var(--safe));
+  color: var(--ink);
+  background-color: #16120e;
+  background-image:
+    radial-gradient(820px 420px at 50% 60px, rgba(255, 224, 172, 0.17), rgba(255, 224, 172, 0) 64%),
+    radial-gradient(1000px 640px at 50% 40%, rgba(118, 88, 55, 0.20), rgba(60, 44, 30, 0) 72%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 2px, rgba(0, 0, 0, 0) 2px 126px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    linear-gradient(180deg, #282019 0%, #1e1813 48%, #16120e 100%);
+}
+#library::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(125% 96% at 50% 44%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.58) 100%);
+}
+#library > .wrap { position: relative; z-index: 1; }
+
+/* 머리말 — 서점 간판 */
+#library .lib-head { text-align: center; padding: 2px 0 18px; }
+#library .lib-kicker { color: #c9a56a; letter-spacing: 0.42em; text-indent: 0.42em; font-size: 10.5px; margin: 0 0 16px; }
+#library .lib-head h1 { font-size: 34px; font-weight: 500; letter-spacing: 0.10em; text-indent: 0.10em; color: #f6ecda; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6); }
+#library .lib-by { color: #cdbb9c; letter-spacing: 0.16em; text-indent: 0.16em; font-size: 13px; }
+#library .lib-by em { color: #b39b78; }
+#library .lib-rule { margin: 18px auto 0; width: 64px; height: 1px; border: 0; background: linear-gradient(90deg, rgba(201, 165, 106, 0), #c9a56a 30%, #c9a56a 70%, rgba(201, 165, 106, 0)); opacity: 0.9; }
+#library .lib-sub { color: #a8967c; letter-spacing: 0.08em; margin-top: 12px; }
+#library .seal { right: 4px; top: 0; width: 34px; height: 48px; font-size: 13.5px; background: #8f2d1c; opacity: 0.9; }
+
+/* 이어 읽기 */
+#library .resume { max-width: 470px; margin: 4px auto 0; border-radius: 12px; background: rgba(44, 34, 25, 0.74); border: 1px solid var(--line); box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.85); }
+#library .resume:active { background: rgba(60, 47, 34, 0.85); }
+#library .resume .r-tag { color: #e0ad6b; }
+#library .resume .r-t { color: #f3e9d6; }
+#library .resume .r-s { color: #b8a688; }
+#library .resume .r-go { color: #c9b696; }
+
+/* 분류 필터 */
+#library #lib-filters { margin: 18px 0 4px; }
+#library .filters { justify-content: center; gap: 7px; }
+#library .filter { background: rgba(40, 31, 23, 0.66); border: 1px solid var(--line); color: #d7c6a8; }
+#library .filter b { color: #a8967c; }
+#library .filter:active { background: rgba(60, 47, 34, 0.85); }
+#library .filter.on { background: rgba(221, 168, 99, 0.14); border-color: #dda863; color: #f2d3a2; }
+#library .filter.on b { color: #f2d3a2; }
+
+/* 선반 (매대) */
+#library #shelf { margin: 26px 0 0; display: block; }
+#library #shelf[data-filter]:not([data-filter="all"]) { padding-top: 0; }
+#library .tier { position: relative; }
+#library .tier + .tier { margin-top: 44px; }
+#library .tier-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  align-items: end;
+}
+#library .tier-ledge {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--meta-h);
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #c99c64 0%, #b0854f 8%, #8a6339 14%, #5d4128 15%, #4e3621 42%, #402c1b 74%, #34241a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 198, 0.40),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 3px 0 rgba(0, 0, 0, 0.35),
+    0 22px 26px -10px rgba(0, 0, 0, 0.7);
+}
+#library .tier-ledge::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 20px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+}
+
+/* 책 한 권 */
+#library .book {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: none;
+}
+#library .book + .book { margin-top: 0; }
+#library .book:hover, #library .book:focus-visible { z-index: 4; }
+
+#library .bk-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 2px 4px 4px 2px;
+  container-type: inline-size;
+  transform-origin: 50% 100%;
+  transition: transform 0.36s cubic-bezier(0.2, 0.75, 0.2, 1), filter 0.36s ease;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.55));
+  will-change: transform;
+}
+#library .bk-pageblock {
+  position: absolute; top: 3px; bottom: 3px; right: -5px; width: 5px;
+  border-radius: 0 2px 2px 0;
+  background: repeating-linear-gradient(90deg, #ece4d2 0 1px, #c7bda6 1px 2.2px);
+  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+#library .bk-cover img {
+  position: absolute; inset: 0;
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 2px 4px 4px 2px;
+}
+#library .bk-shade {
+  position: absolute; inset: 0;
+  z-index: 1;
+  border-radius: 2px 4px 4px 2px;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 20%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.16) 100%);
+  box-shadow: inset 12px 0 14px -8px rgba(0, 0, 0, 0.45), inset -2px 0 3px rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+#library .bk-scrim {
+  position: absolute; inset: 0;
+  z-index: 1;
+  border-radius: 2px 4px 4px 2px;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--c-st, rgba(0, 0, 0, 0.5)) 0%, rgba(0, 0, 0, 0) 32%),
+    linear-gradient(0deg, var(--c-sb, rgba(0, 0, 0, 0.55)) 0%, rgba(0, 0, 0, 0) 24%);
+}
+#library .bk-type {
+  position: absolute;
+  left: 0; right: 0;
+  top: 18px; top: 7.4cqw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 11px; padding: 0 4.5cqw;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+#library .bk-cover.lt .bk-type { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 10px rgba(255, 255, 255, 0.35); }
+#library .bk-kick {
+  font-family: var(--ui);
+  font-size: 8px; font-size: 3.3cqw;
+  letter-spacing: 0.28em; text-indent: 0.28em;
+  color: var(--c-k, #d6b57c);
+  white-space: nowrap;
+  margin-bottom: 8px; margin-bottom: 3.0cqw;
+}
+#library .bk-title {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: calc(20px * var(--tz, 1));
+  font-size: calc(11cqw * var(--tz, 1));
+  line-height: 1.22;
+  letter-spacing: 0.07em; text-indent: 0.07em;
+  color: var(--c-t, #f3ebd9);
+}
+#library .bk-title span { display: block; }
+#library .bk-rule {
+  display: block;
+  width: 18px; width: 10cqw;
+  height: 1px;
+  margin: 7px 0 6px; margin: 3.0cqw 0 2.4cqw;
+  background: var(--c-r, #c9a56a);
+  opacity: 0.9;
+}
+#library .bk-en {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 10px; font-size: 5.5cqw;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--c-e, #d9ccb3);
+  max-width: 100%;
+}
+#library .bk-sub {
+  font-family: var(--ui);
+  font-size: 9px; font-size: 4.8cqw;
+  line-height: 1.35;
+  letter-spacing: 0.14em; text-indent: 0.14em;
+  color: var(--c-s, #d9ccb3);
+  margin-top: 5px; margin-top: 2.3cqw;
+  max-width: 100%;
+}
+#library .bk-auth {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 6.4%;
+  z-index: 2;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 8px; font-size: 4.5cqw;
+  letter-spacing: 0.14em; text-indent: 0.14em;
+  color: #f5eddc;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  pointer-events: none;
+}
+#library .bk-prog {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  z-index: 3;
+  border-radius: 0 0 4px 2px;
+  background: rgba(0, 0, 0, 0.30);
+  overflow: hidden;
+  pointer-events: none;
+}
+#library .bk-prog i { display: block; height: 100%; background: linear-gradient(90deg, #c9954f, #f0c987); }
+
+/* 선반 앞면 라벨 */
+#library .bk-meta {
+  position: relative;
+  z-index: 2;
+  height: var(--meta-h);
+  padding: 13px 4px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+}
+#library .lb-t {
+  font-family: var(--serif);
+  font-size: 11.5px;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: #f5e7cd;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+#library .lb-g {
+  font-family: var(--ui);
+  font-size: 9.5px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: #d3b48b;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* 호버 · 포커스 */
+@media (hover: hover) {
+  #library .book:hover .bk-cover { transform: translateY(-9px) scale(1.035); filter: drop-shadow(0 24px 18px rgba(0, 0, 0, 0.68)); }
+}
+#library .book:focus-visible .bk-cover { transform: translateY(-9px) scale(1.035); box-shadow: 0 0 0 2px #dda863, 0 0 0 5px rgba(221, 168, 99, 0.25); }
+#library .book:active .bk-cover { transform: translateY(-3px) scale(1.01); transition-duration: 0.12s; }
+
+/* 작가 소개 · 푸터 */
+#library .about {
+  max-width: 660px;
+  margin: 52px auto 0;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(32, 25, 19, 0.55);
+  color: #b7a88e;
+  font-size: 12.5px;
+  line-height: 1.9;
+}
+#library .about h2 { color: #d9c7a8; }
+#library .about b { color: #e9dcc2; }
+#library .about .about-rule { background: var(--line); }
+#library .site-foot { max-width: 660px; margin: 22px auto 0; padding: 0 0 8px; border-top: 0; text-align: center; color: #8f8069; }
+#library .site-foot .foot-name { color: #c9b696; }
+
+@media (min-width: 760px) {
+  #library { --meta-h: 58px; }
+  #library .wrap { max-width: 1120px; padding: 0 36px; }
+  #library .lib-head h1 { font-size: 44px; }
+  #library .tier-grid { column-gap: 26px; }
+  #library .tier + .tier { margin-top: 54px; }
+  #library .lb-t { font-size: 13.5px; }
+  #library .lb-g { font-size: 10.5px; }
+  #library .bk-meta { padding-top: 15px; }
+}
+@media (min-width: 760px) and (max-width: 1019.98px) {
+  #library .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1020px) {
+  #library .tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 </style>
 </head>
 <body>
@@ -1916,27 +2247,122 @@ button:focus:not(:focus-visible) { outline: none; }
       '<span class="r-go">' + ICO.ago + '</span></button>';
   }
 
+  /* ---------- 서점 매대 표지 (이미지 위 글자는 모두 CSS 로 얹는다) ---------- */
+  var COVERS = {
+    jesus_sang: {
+      img: 'jesus_vol1', kicker: 'ABOUT JESUS · VOL. I', title: ['예수에 관하여'],
+      en: '', sub: '상권 · 제1부~제5부',
+      label: '예수에 관하여 · 상', meta: '산문 · 상권', tz: 1,
+      pal: { t: '#f3ebd9', k: '#d6b57c', r: '#c9a56a', e: '#d9ccb3', s: '#d9ccb3', st: 'rgba(9,18,30,.50)', sb: 'rgba(8,14,20,.58)' }
+    },
+    jesus_ha: {
+      img: 'jesus_vol2', kicker: 'ABOUT JESUS · VOL. II', title: ['예수에 관하여'],
+      en: '', sub: '하권 · 제6부~제10부',
+      label: '예수에 관하여 · 하', meta: '산문 · 하권', tz: 1,
+      pal: { t: '#f6ead6', k: '#e0b07a', r: '#c9945c', e: '#e2cfb4', s: '#e2cfb4', st: 'rgba(22,11,11,.62)', sb: 'rgba(12,8,8,.60)' }
+    },
+    munteok1: {
+      img: 'mun_before', kicker: '', title: ['문턱을', '넘기 전에'],
+      en: 'Before the Threshold', sub: '예수의 30년', lt: 'light',
+      label: '문턱을 넘기 전에', meta: '장편 · 74쪽', tz: 1,
+      pal: { t: '#4a2c18', k: '#8a5a30', r: '#a9713f', e: '#6b4526', s: '#5d4028', st: 'rgba(247,229,198,.60)', sb: 'rgba(38,22,10,.56)' }
+    },
+    munteok2: {
+      img: 'mun_beyond', kicker: '', title: ['문턱을 넘어서'],
+      en: 'Beyond the Threshold', sub: '갈릴리에서 골고다까지',
+      label: '문턱을 넘어서', meta: '장편 · 397쪽', tz: 1,
+      pal: { t: '#f4e7d0', k: '#d2a765', r: '#c39a5c', e: '#dcc8a9', s: '#dcc8a9', st: 'rgba(20,10,16,.62)', sb: 'rgba(10,7,10,.62)' }
+    },
+    goyohan: {
+      img: 'quiet_meeting', kicker: '', title: ['고요한 만남'],
+      en: 'A Quiet Meeting', sub: '중편 소설', lt: 'light',
+      label: '고요한 만남', meta: '중편 · 24쪽', tz: 1,
+      pal: { t: '#332e25', k: '#6f6653', r: '#8a7d66', e: '#4d473c', s: '#5c5548', st: 'rgba(243,237,223,.58)', sb: 'rgba(32,27,20,.52)' }
+    },
+    sori: {
+      img: 'sori', kicker: '', title: ['소리'],
+      en: 'The Sound', sub: '단편 소설',
+      label: '소리', meta: '단편 · 9쪽', tz: 1.28,
+      pal: { t: '#f6ecd8', k: '#d8b98a', r: '#c9a56a', e: '#e0cbaa', s: '#dcc9a8', st: 'rgba(24,16,10,.60)', sb: 'rgba(14,10,8,.62)' }
+    },
+    badak: {
+      img: 'floor_sweeper', kicker: '', title: ['바닥을 닦는', '사람'],
+      en: 'The One Who Wipes the Floor', sub: '단편 소설', lt: 'light',
+      label: '바닥을 닦는 사람', meta: '단편 · 5쪽', tz: 1,
+      pal: { t: '#33423a', k: '#6c7f70', r: '#7b8f7e', e: '#4a564d', s: '#55625a', st: 'rgba(246,242,232,.48)', sb: 'rgba(26,32,28,.58)' }
+    },
+    yeseuga: {
+      img: 'unwritten', kicker: '', title: ['예수가 쓰지', '않은 것'],
+      en: 'What Jesus Did Not Write', sub: '모래 위에 쓴 한 줄만 남긴 사람',
+      label: '예수가 쓰지 않은 것', meta: '에세이 · 5장', tz: 1,
+      pal: { t: '#f1e7d3', k: '#c9ad82', r: '#b3956a', e: '#d6c7ad', s: '#d3c4aa', st: 'rgba(20,15,10,.62)', sb: 'rgba(12,9,7,.62)' }
+    },
+    chodanpyeon50: {
+      img: 'fifty_stories', kicker: '', title: ['여러 결의', '이야기들'],
+      en: 'Tales of Many Kinds', sub: '초단편 50선',
+      label: '여러 결의 이야기들', meta: '초단편 50편', tz: 1,
+      pal: { t: '#f3e9d2', k: '#e0b46c', r: '#d6a45a', e: '#dccfb4', s: '#d8cbb0', st: 'rgba(22,30,36,.50)', sb: 'rgba(16,20,24,.62)' }
+    },
+    uisim: {
+      img: 'uisim', kicker: '', title: ['의심의 도시'],
+      en: 'City of Suspicion', sub: '병리학 삼부작 · 장편 미스터리',
+      label: '의심의 도시', meta: '장편 미스터리', tz: 1,
+      pal: { t: '#eef4f5', k: '#8fc9cd', r: '#7cc7cc', e: '#9ad4d7', s: '#b4c4c8', st: 'rgba(4,9,13,.80)', sb: 'rgba(2,6,9,.62)' }
+    },
+    cheondeung: {
+      img: 'cheondeung', kicker: '', title: ['천등을 날리다'],
+      en: 'Flying the Sky Lanterns', sub: '스펀 철길, 네 면의 소원', lt: 'light',
+      label: '천등을 날리다', meta: '자전적 장편', tz: 1,
+      pal: { t: '#25303a', k: '#6b5a44', r: '#8a6a3c', e: '#3b4750', s: '#4a555c', st: 'rgba(228,232,232,.62)', sb: 'rgba(16,20,18,.62)' }
+    }
+  };
+
+  function coverCard(key, attrs, aria, pct) {
+    var c = COVERS[key];
+    if (!c) return '';
+    var pal = c.pal || {}, k;
+    var vmap = { t: '--c-t', k: '--c-k', r: '--c-r', e: '--c-e', s: '--c-s', st: '--c-st', sb: '--c-sb' };
+    var sty = '--tz:' + (c.tz || 1) + ';';
+    for (k in vmap) if (pal[k]) sty += vmap[k] + ':' + pal[k] + ';';
+    var tt = '', i;
+    for (i = 0; i < c.title.length; i++) tt += '<span>' + esc(c.title[i]) + '</span>';
+    var p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+    return '<button class="book" ' + attrs + ' aria-label="' + esc(aria) + '">' +
+      '<span class="bk-cover' + (c.lt ? ' lt' : '') + '" style="' + sty + '">' +
+        '<span class="bk-pageblock" aria-hidden="true"></span>' +
+        '<picture>' +
+          '<source type="image/webp" srcset="covers/' + c.img + '.webp">' +
+          '<img src="covers/' + c.img + '.jpg" alt="" width="680" height="1020" loading="lazy" decoding="async">' +
+        '</picture>' +
+        '<span class="bk-shade" aria-hidden="true"></span>' +
+        '<span class="bk-scrim" aria-hidden="true"></span>' +
+        '<span class="bk-type">' +
+          (c.kicker ? '<span class="bk-kick">' + esc(c.kicker) + '</span>' : '') +
+          '<span class="bk-title">' + tt + '</span>' +
+          '<span class="bk-rule" aria-hidden="true"></span>' +
+          (c.en ? '<span class="bk-en">' + esc(c.en) + '</span>' : '') +
+          (c.sub ? '<span class="bk-sub">' + esc(c.sub) + '</span>' : '') +
+        '</span>' +
+        '<span class="bk-auth">서강 · Daniel N. Park</span>' +
+        (p > 0 ? '<span class="bk-prog" aria-hidden="true"><i style="width:' + p + '%"></i></span>' : '') +
+      '</span>' +
+      '<span class="bk-meta">' +
+        '<span class="lb-t">' + esc(c.label) + '</span>' +
+        '<span class="lb-g">' + esc(c.meta) + (p > 0 ? ' · ' + p + '% 읽음' : '') + '</span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function shelfCols() {
+    var w = (typeof window !== 'undefined' && window.innerWidth) || 1024;
+    return w >= 1020 ? 4 : (w >= 760 ? 3 : 2);
+  }
+
   function bookRow(w) {
     var pos = getPos(w);
     var pct = pos ? pctOf(w, pos.c, pos.f) : 0;
-    var glyphs = Math.max(1, w.short.length);
-    var sh = w.spineSh || (104 + Math.round(Math.min(w.pages, 400) / 400 * 36));
-    var fit = (sh - 24) / (glyphs * 1.14);
-    var sf = Math.min(14, Math.max(10.5, Math.round(fit * 10) / 10));
-    var meta = w.tag + ' \u00B7 ' + w.pages + '\uCABD \u00B7 ' + charsLabel(w.chars);
     var bAct = (w.kind === 'essay') ? 'eopen' : 'open';
-    var h = '<button class="book" data-act="' + bAct + '" data-id="' + w.id + '" style="--sp:' + w.spine + ';--sh:' + sh + 'px;--sf:' + sf + 'px">' +
-      '<span class="spine"><span class="sp-t">' + esc(w.short) + '</span>' +
-      (pct > 0 ? '<span class="sp-fill" style="height:' + pct + '%"></span>' : '') +
-      '</span>' +
-      '<span class="bk">' +
-        '<span class="bk-t">' + esc(w.title) + '</span>' +
-        '<span class="bk-e">' + esc(w.en) + '</span>' +
-        '<span class="bk-d">' + esc(w.desc) + '</span>' +
-        '<span class="bk-m">' + esc(meta) + '</span>' +
-        (pct > 0 ? '<span class="bk-p">' + esc(chapLabel(w, pos.c)) + ' \u00B7 ' + pct + '% \uC77D\uC74C</span>' : '') +
-      '</span></button>';
-    return h;
+    return coverCard(w.id, 'data-act="' + bAct + '" data-id="' + w.id + '" data-key="' + w.id + '"', w.title + ' 열기', pct);
   }
 
   var CAT_LABEL = { all: '전체', long: '장편', short: '중편·단편', essay: '산문·에세이', c50: '초단편' };
@@ -1989,9 +2415,15 @@ button:focus:not(:focus-visible) { outline: none; }
     }
     chips += '</div>';
 
-    var rows = '';
+    var shown = [];
     for (i = 0; i < items.length; i++) {
-      if (S.filter === 'all' || items[i].cat === S.filter) rows += items[i].html;
+      if (S.filter === 'all' || items[i].cat === S.filter) shown.push(items[i].html);
+    }
+    var cols = shelfCols(), rows = '', j;
+    for (i = 0; i < shown.length; i += cols) {
+      var cells = '';
+      for (j = i; j < Math.min(i + cols, shown.length); j++) cells += shown[j];
+      rows += '<div class="tier"><div class="tier-grid">' + cells + '</div><div class="tier-ledge" aria-hidden="true"></div></div>';
     }
 
     $('lib-head').innerHTML = head;
@@ -2278,6 +2710,18 @@ button:focus:not(:focus-visible) { outline: none; }
     renderLibrary();
     show('library');
     syncSheetAria();
+    var _cols = shelfCols();
+    window.addEventListener('resize', function () {
+      var c = shelfCols();
+      if (c === _cols) return;
+      _cols = c;
+      var lib = $('library');
+      if (lib && lib.classList.contains('on')) {
+        var st = lib.scrollTop;
+        renderLibrary();
+        lib.scrollTop = st;
+      }
+    }, { passive: true });
     if (window.MutationObserver) {
       var sheetIds = ['sheet-toc', 'sheet-set', 'sheet-jtoc', 'sheet-note'];
       for (var si = 0; si < sheetIds.length; si++) {
@@ -2461,22 +2905,8 @@ button:focus:not(:focus-visible) { outline: none; }
     jBuildIndex();
     var V = jVolDef(v), jp = getJPos(), je = jp ? J.byId[jp.item] : null;
     var pct = (je && (je.kind === 'intro' ? v === J.vol : je.vol === v)) ? jPct(jp.item, jp.f) : 0;
-    var sh = 136;
-    var glyphs = Math.max(1, String(V.short || V.title).replace(/\s/g, '').length);
-    var sf = Math.min(14, Math.max(10.5, Math.round((sh - 24) / (glyphs * 1.14) * 10) / 10));
-    var meta = V.range + ' · ' + (V.hasPrologue ? '프롤로그 + ' : '') + V.pieces + '편' +
-      (V.hasApps ? ' · 부록 1·2' : '') + ' · ' + charsLabel(V.chars);
-    return '<button class="book" data-act="jopen" data-vol="' + v + '" aria-label="' + esc(V.title) + ' 열기" style="--sp:' + V.spine + ';--sh:' + sh + 'px;--sf:' + sf + 'px">' +
-      '<span class="spine"><span class="sp-t">' + esc(V.short || V.title) + '</span>' +
-      (pct > 0 ? '<span class="sp-fill" style="height:' + pct + '%"></span>' : '') +
-      '</span>' +
-      '<span class="bk">' +
-        '<span class="bk-t">' + esc(V.title) + '</span>' +
-        '<span class="bk-e">' + esc(V.en) + '</span>' +
-        '<span class="bk-d">' + esc(V.desc) + '</span>' +
-        '<span class="bk-m">' + esc(meta) + '</span>' +
-        (pct > 0 && je ? '<span class="bk-p">' + esc(je.label) + ' · ' + pct + '% 읽음</span>' : '') +
-      '</span></button>';
+    var key = (v === 'ha') ? 'jesus_ha' : 'jesus_sang';
+    return coverCard(key, 'data-act="jopen" data-vol="' + v + '" data-key="' + key + '"', V.title + ' 열기', pct);
   }
 
   function jBuildIndex() {
@@ -3466,21 +3896,7 @@ button:focus:not(:focus-visible) { outline: none; }
     if (!C50M) return '';
     var pos = c50Pos();
     var pct = pos ? c50Pct(pos.c, pos.f) : 0;
-    var sh = 136;
-    var glyphs = Math.max(1, String(C50M.short).replace(/\s/g, '').length);
-    var sf = Math.min(14, Math.max(10.5, Math.round((sh - 24) / (glyphs * 1.14) * 10) / 10));
-    var meta = '초단편 50선 · 8부 50편 · ' + charsLabel(C50M.chars);
-    return '<button class="book" data-act="c50open" aria-label="' + esc(C50M.title) + ' 열기" style="--sp:' + C50M.spine + ';--sh:' + sh + 'px;--sf:' + sf + 'px">' +
-      '<span class="spine"><span class="sp-t">' + esc(C50M.short) + '</span>' +
-      (pct > 0 ? '<span class="sp-fill" style="height:' + pct + '%"></span>' : '') +
-      '</span>' +
-      '<span class="bk">' +
-        '<span class="bk-t">' + esc(C50M.title) + '</span>' +
-        '<span class="bk-e">' + esc(C50M.en) + '</span>' +
-        '<span class="bk-d">' + esc(C50M.desc) + '</span>' +
-        '<span class="bk-m">' + esc(meta) + '</span>' +
-        (pct > 0 && pos ? '<span class="bk-p">' + esc(c50Label(pos.c)) + ' · ' + pct + '% 읽음</span>' : '') +
-      '</span></button>';
+    return coverCard('chodanpyeon50', 'data-act="c50open" data-key="chodanpyeon50"', C50M.title + ' 열기', pct);
   }
 
   function c50BuildWork() {
@@ -3556,21 +3972,7 @@ button:focus:not(:focus-visible) { outline: none; }
     if (!USM) return '';
     var pos = usmPos();
     var pct = pos ? usmPct(pos.c, pos.f) : 0;
-    var sh = 148;
-    var glyphs = Math.max(1, String(USM.short).replace(/\s/g, '').length);
-    var sf = Math.min(14, Math.max(10.5, Math.round((sh - 24) / (glyphs * 1.14) * 10) / 10));
-    var meta = '장편 미스터리 · 6화 27장 · ' + charsLabel(USM.chars);
-    return '<button class="book" data-act="usmopen" aria-label="' + esc(USM.title) + ' 열기" style="--sp:' + USM.spine + ';--sh:' + sh + 'px;--sf:' + sf + 'px">' +
-      '<span class="spine"><span class="sp-t">' + esc(USM.short) + '</span>' +
-      (pct > 0 ? '<span class="sp-fill" style="height:' + pct + '%"></span>' : '') +
-      '</span>' +
-      '<span class="bk">' +
-        '<span class="bk-t">' + esc(USM.title) + '</span>' +
-        '<span class="bk-e">' + esc(USM.en) + '</span>' +
-        '<span class="bk-d">' + esc(USM.desc) + '</span>' +
-        '<span class="bk-m">' + esc(meta) + '</span>' +
-        (pct > 0 && pos ? '<span class="bk-p">' + esc(usmLabel(pos.c)) + ' · ' + pct + '% 읽음</span>' : '') +
-      '</span></button>';
+    return coverCard('uisim', 'data-act="usmopen" data-key="uisim"', USM.title + ' 열기', pct);
   }
 
   function usmBuildWork() {
@@ -3643,21 +4045,7 @@ button:focus:not(:focus-visible) { outline: none; }
     if (!CEM) return '';
     var pos = cemPos();
     var pct = pos ? cemPct(pos.c, pos.f) : 0;
-    var sh = 148;
-    var glyphs = Math.max(1, String(CEM.short).replace(/\s/g, '').length);
-    var sf = Math.min(14, Math.max(10.5, Math.round((sh - 24) / (glyphs * 1.14) * 10) / 10));
-    var meta = '장편 자전적 소설 · 4부 12장 · ' + charsLabel(CEM.chars);
-    return '<button class="book" data-act="cemopen" aria-label="' + esc(CEM.title) + ' 열기" style="--sp:' + CEM.spine + ';--sh:' + sh + 'px;--sf:' + sf + 'px">' +
-      '<span class="spine"><span class="sp-t">' + esc(CEM.short) + '</span>' +
-      (pct > 0 ? '<span class="sp-fill" style="height:' + pct + '%"></span>' : '') +
-      '</span>' +
-      '<span class="bk">' +
-        '<span class="bk-t">' + esc(CEM.title) + '</span>' +
-        '<span class="bk-e">' + esc(CEM.en) + '</span>' +
-        '<span class="bk-d">' + esc(CEM.desc) + '</span>' +
-        '<span class="bk-m">' + esc(meta) + '</span>' +
-        (pct > 0 && pos ? '<span class="bk-p">' + esc(cemLabel(pos.c)) + ' · ' + pct + '% 읽음</span>' : '') +
-      '</span></button>';
+    return coverCard('cheondeung', 'data-act="cemopen" data-key="cheondeung"', CEM.title + ' 열기', pct);
   }
 
   function cemBuildWork() {
