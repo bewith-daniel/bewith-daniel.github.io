@@ -2523,10 +2523,11 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     }
   };
 
-  var EN_EDITION = { sori: true, badak: true };
+  var EN_EDITION = { sori: true, badak: true, yeseuga: true };
   var EN_SPECS = {
     sori: { file: 'sori-en.js', global: '__SG_SORI_EN' },
-    badak: { file: 'badak-en.js', global: '__SG_BADAK_EN' }
+    badak: { file: 'badak-en.js', global: '__SG_BADAK_EN' },
+    yeseuga: { file: 'yeseuga-en.js', global: '__SG_YESEUGA_EN' }
   };
 
   function coverCard(key, attrs, aria, pct) {
@@ -4100,15 +4101,17 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
   }
 
   function yShowNote(n) {
-    var w = workById('yeseuga');
+    var ko = workById('yeseuga');
+    var w = (S.w && S.w.id === 'yeseuga' && S.w.lang === 'en' && S.w.notes) ? S.w : ko;
     if (!w || !w.notes) return;
+    var en = (w.lang === 'en');
     var nt = null, i;
     for (i = 0; i < w.notes.length; i++) if (w.notes[i].n === n) nt = w.notes[i];
     if (!nt) return;
-    $('note-title').textContent = w.title + ' · 주석 [' + n + ']';
+    $('note-title').textContent = w.title + (en ? ' · Note [' : ' · 주석 [') + n + ']';
     $('note-body').innerHTML =
       '<p class="note-from">' + esc(w.title + ' — ' + w.sub) + '</p>' +
-      '<p class="note-meta"><span class="nt-badge">본문 주석</span><span class="nt-kind">주석 ' + n + ' / ' + w.notes.length + '</span></p>' +
+      '<p class="note-meta"><span class="nt-badge">' + (en ? 'Note' : '본문 주석') + '</span><span class="nt-kind">' + (en ? 'Note ' : '주석 ') + n + ' / ' + w.notes.length + '</span></p>' +
       '<p class="note-text">' + esc(nt.text) + '</p>';
     $('sheet-note').classList.add('on');
   }
@@ -4481,8 +4484,9 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       }
       EN_BY_ID[id] = {
         id: id, en: '', lang: 'en', title: D.title || (ko ? ko.en : id), short: D.title || (ko ? ko.en : id),
-        sub: '', spine: ko ? ko.spine : '#3f5f8a', accent: ko ? ko.accent : '#9db8dd',
-        order: ko ? ko.order : 4, tag: 'Short story \u00B7 Complete', desc: '', note: '', pages: 0,
+        sub: D.subtitle || '', spine: ko ? ko.spine : '#3f5f8a', accent: ko ? ko.accent : '#9db8dd',
+        order: ko ? ko.order : 4, tag: (ko && ko.kind === 'essay' ? 'Essay \u00B7 Complete' : 'Short story \u00B7 Complete'),
+        desc: D.desc || '', note: '', pages: 0, notes: D.notes || null,
         chars: chars, unit: 'chapter', chs: chs, words: words, author: D.author || 'Daniel N. Park'
       };
       enFont();
@@ -4506,6 +4510,9 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     var words = w.words || 0;
     var wfmt = String(words).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     var min = Math.max(1, Math.round(words / 220));
+    var isEssay = !!(ko && ko.kind === 'essay');
+    var kindKick = isEssay ? 'Essay' : 'Short Story';
+    var kindMeta = isEssay ? 'Essay \u00B7 Complete' : 'Short story \u00B7 Complete';
     var chs = '', i;
     for (i = 0; i < w.chs.length; i++) {
       chs += '<button type="button" class="en-ch" data-act="read" data-ci="' + i + '" data-f="0">' +
@@ -4521,8 +4528,9 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       '</div>' +
 
       '<div class="plate en" style="--sp:' + w.spine + '">' +
-        '<p class="p-kicker">Short Story \u00B7 Complete</p>' +
+        '<p class="p-kicker">' + kindKick + ' \u00B7 Complete</p>' +
         '<h1 class="p-t" lang="en">' + esc(w.title) + '</h1>' +
+        (w.sub ? '<p class="p-sub" lang="en">' + esc(w.sub) + '</p>' : '') +
         '<p class="p-e" lang="ko">' + esc(ko ? ko.title : '') + '</p>' +
         '<div class="p-rule"></div>' +
         '<p class="p-a" lang="en">' + esc(w.author || 'Daniel N. Park') + '</p>' +
@@ -4530,11 +4538,13 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       '</div>' +
 
       '<div class="cover-meta">' +
-        '<span>Short story \u00B7 Complete</span>' +
+        '<span>' + kindMeta + '</span>' +
         '<span>' + w.chs.length + ' chapters</span>' +
+        ((w.notes && w.notes.length) ? '<span>' + w.notes.length + ' notes</span>' : '') +
         '<span>' + wfmt + ' words</span>' +
         '<span>About ' + min + ' min</span>' +
       '</div>' +
+      (w.desc ? '<p class="cover-desc">' + esc(w.desc) + '</p>' : '') +
 
       '<div class="en-toc"><p class="en-toc-h">Contents</p>' + chs + '</div>' +
 
