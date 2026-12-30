@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bewith-daniel.github.io/sitemap.xml

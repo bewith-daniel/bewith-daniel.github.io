@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#f3ede1">
+<title>페이지를 찾을 수 없습니다 — 서강 소설집</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTEiIGZpbGw9IiM5NjMzMWYiLz48dGV4dCB4PSIzMiIgeT0iMjQiIGZvbnQtZmFtaWx5PSInTm90byBTZXJpZiBLUicsJ0JhdGFuZycsc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZGY1ZTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj7shJw8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjQ1IiBmb250LWZhbWlseT0iJ05vdG8gU2VyaWYgS1InLCdCYXRhbmcnLHNlcmlmIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmRmNWU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+6rCVPC90ZXh0Pjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300..800&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    background: #f3ede1;
+    background-image: radial-gradient(rgba(70,55,30,.035) 1px, transparent 1.2px), radial-gradient(rgba(70,55,30,.02) 1px, transparent 1.4px);
+    background-size: 3px 3px, 7px 7px;
+    color: #241f19;
+    font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, -apple-system, sans-serif;
+  }
+  .box { width: 100%; max-width: 440px; text-align: center; padding: 30px 0; }
+  .seal {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 38px; height: 54px; margin-bottom: 22px; border-radius: 3px;
+    background: #96331f; color: #fdf5e8; font-family: 'Hahmlet', 'Noto Serif KR', serif;
+    font-size: 15px; line-height: 1.08; letter-spacing: .08em; transform: rotate(-2.5deg);
+  }
+  .n { font-family: 'Hahmlet', 'Noto Serif KR', serif; font-size: 46px; font-weight: 600; letter-spacing: .04em; color: #96331f; margin: 0 0 6px; }
+  h1 { font-family: 'Hahmlet', 'Noto Serif KR', serif; font-size: 23px; font-weight: 600; margin: 0 0 12px; line-height: 1.4; }
+  p { font-size: 13.5px; line-height: 1.9; color: #5e5546; margin: 0 0 8px; word-break: keep-all; }
+  .home {
+    display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 9px;
+    background: #96331f; color: #fff8ec; text-decoration: none; font-size: 13.5px; letter-spacing: .03em;
+  }
+  .home:focus-visible { outline: 2px solid #241f19; outline-offset: 3px; }
+  .by { margin-top: 26px; font-family: 'Hahmlet', 'Noto Serif KR', serif; font-size: 12.5px; color: #524a3e; letter-spacing: .04em; }
+  @media (prefers-color-scheme: dark) {
+    body { background-color: #131211; color: #e8e0d0; }
+    .n, .home { color: #fff8ec; }
+    p { color: #9c9383; }
+    .by { color: #bdb2a0; }
+  }
+</style>
+</head>
+<body>
+  <main class="box">
+    <div class="seal" aria-hidden="true"><span>서</span><span>강</span></div>
+    <p class="n">404</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>『서강 소설집』은 한 페이지짜리 서재입니다. 주소를 다시 확인하시거나, 아래 버튼으로 서재로 돌아오세요.</p>
+    <a class="home" id="home" href="./">서재로 돌아가기</a>
+    <p class="by">서강 · Daniel N. Park</p>
+  </main>
+  <script>
+    (function () {
+      var home = '/';
+      if (/(^|\.)github\.io$/.test(location.hostname)) {
+        var seg = location.pathname.split('/')[1];
+        home = seg ? '/' + seg + '/' : '/';
+      }
+      var a = document.getElementById('home');
+      if (a) a.setAttribute('href', home);
+    })();
+  </script>
+</body>
+</html>
