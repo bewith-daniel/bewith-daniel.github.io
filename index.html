@@ -44,6 +44,7 @@ html { -webkit-text-size-adjust: 100%; }
 :root {
   --ui: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, -apple-system, 'Malgun Gothic', sans-serif;
   --serif: 'Hahmlet', 'Noto Serif KR', 'Noto Serif CJK KR', 'Batang', 'AppleMyungjo', serif;
+  --serif-en: 'Newsreader', 'Hahmlet', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
   --fs: 18px;
   --lh: 1.92;
   --safe: env(safe-area-inset-bottom, 0px);
@@ -1866,6 +1867,139 @@ button:focus:not(:focus-visible) { outline: none; }
   #library .tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* ============================================================
+   KO | EN 전환 · 『소리』 영문판 The Sound
+   ============================================================ */
+.lang-seg {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 2px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  vertical-align: middle;
+}
+.lang-seg .ls-b {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding: 7px 8px;
+  border-radius: 13px;
+  cursor: pointer;
+}
+.lang-seg .ls-b.on { background: var(--accent); color: #fdf5e9; }
+.lang-seg i { width: 1px; height: 12px; background: var(--line); flex: 0 0 auto; }
+.cover-bar .lang-seg { margin-right: 2px; }
+.rd-lang { flex: 0 0 auto; display: inline-flex; align-items: center; margin: 0 4px 0 2px; }
+.rd-lang:empty { display: none; }
+
+/* 커버: The Sound 차례 */
+.en-toc { margin: 20px 0 0; padding: 2px 0 0 16px; border-left: 2px solid var(--line); }
+.en-toc-h {
+  font-family: var(--ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.en-ch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--serif-en);
+  text-align: left;
+  cursor: pointer;
+}
+.en-toc-h + .en-ch { border-top: 0; padding-top: 8px; }
+.en-ch .ec-no {
+  font-family: var(--ui);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.en-ch .ec-t { font-size: 15.5px; line-height: 1.4; }
+.en-ch:active { color: var(--accent); }
+.en-ch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.plate.en .p-t { font-family: var(--serif-en); font-weight: 500; letter-spacing: 0.005em; }
+.plate.en .p-e { font-family: var(--serif); font-size: 15px; letter-spacing: 0.06em; text-transform: none; opacity: 0.84; margin-top: 10px; }
+.plate.en .p-a { letter-spacing: 0.04em; }
+
+/* 영문 리더 타이포그래피 */
+.page.en {
+  font-family: var(--serif-en);
+  letter-spacing: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-height: calc(var(--lh) - 0.16);
+}
+.page.en p { margin: 0 0 0.94em; }
+.page.en .ch-head { padding: 14px 0 30px; }
+.page.en .ch-g {
+  font-family: var(--ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  margin: 0 0 12px;
+}
+.page.en .ch-t {
+  font-family: var(--serif-en);
+  font-size: 1.72em;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.006em;
+}
+.page.en .fin-mark { letter-spacing: 0; font-family: var(--serif-en); }
+
+/* 영문 차례 시트 */
+.toc-i.toc-en span { white-space: normal; line-height: 1.42; }
+.toc-i .toc-k {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--ui);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 서재 매대 EN 배지 */
+#library .lb-en {
+  display: inline-block;
+  vertical-align: 1px;
+  margin-left: 5px;
+  padding: 0 4px;
+  border: 1px solid rgba(211, 180, 139, 0.55);
+  border-radius: 3px;
+  font-family: var(--ui);
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0.08em;
+  color: #e6cda3;
+}
+
 </style>
 </head>
 <body>
@@ -1910,6 +2044,7 @@ button:focus:not(:focus-visible) { outline: none; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
     </button>
     <div class="rd-name" id="rd-name"></div>
+    <span class="rd-lang" id="rd-lang"></span>
     <button class="icon-btn" data-act="toc" aria-label="차례">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
@@ -2052,7 +2187,7 @@ button:focus:not(:focus-visible) { outline: none; }
 
   var S = {
     w: null, ci: 0, frac: 0, chrome: true, read: false,
-    theme: 'paper', fsm: 'md', libScroll: 0, filter: 'all'
+    theme: 'paper', fsm: 'md', libScroll: 0, filter: 'all', soriEn: false
   };
   var saveTimer = null;
   var suppressClick = 0;
@@ -2129,8 +2264,11 @@ button:focus:not(:focus-visible) { outline: none; }
     return Math.max(0, Math.min(100, p));
   }
 
+  function isEnWork(w) { return !!(w && w.lang === 'en'); }
+  function posKey(w) { return isEnWork(w) ? ('pos.' + w.id + '.en') : ('pos.' + w.id); }
+
   function getPos(w) {
-    var v = LS.get('pos.' + w.id, null);
+    var v = LS.get(posKey(w), null);
     if (!v || typeof v.c !== 'number' || !w.chs[v.c]) return null;
     return v;
   }
@@ -2317,6 +2455,8 @@ button:focus:not(:focus-visible) { outline: none; }
     }
   };
 
+  var EN_EDITION = { sori: true };
+
   function coverCard(key, attrs, aria, pct) {
     var c = COVERS[key];
     if (!c) return '';
@@ -2347,7 +2487,7 @@ button:focus:not(:focus-visible) { outline: none; }
         (p > 0 ? '<span class="bk-prog" aria-hidden="true"><i style="width:' + p + '%"></i></span>' : '') +
       '</span>' +
       '<span class="bk-meta">' +
-        '<span class="lb-t">' + esc(c.label) + '</span>' +
+        '<span class="lb-t">' + esc(c.label) + (EN_EDITION[key] ? '<span class="lb-en" aria-hidden="true">EN</span>' : '') + '</span>' +
         '<span class="lb-g">' + esc(c.meta) + (p > 0 ? ' · ' + p + '% 읽음' : '') + '</span>' +
       '</span>' +
     '</button>';
@@ -2362,7 +2502,8 @@ button:focus:not(:focus-visible) { outline: none; }
     var pos = getPos(w);
     var pct = pos ? pctOf(w, pos.c, pos.f) : 0;
     var bAct = (w.kind === 'essay') ? 'eopen' : 'open';
-    return coverCard(w.id, 'data-act="' + bAct + '" data-id="' + w.id + '" data-key="' + w.id + '"', w.title + ' 열기', pct);
+    var aria = w.title + ' 열기' + (EN_EDITION[w.id] && COVERS[w.id] && COVERS[w.id].en ? ' · 영문판 ' + COVERS[w.id].en : '');
+    return coverCard(w.id, 'data-act="' + bAct + '" data-id="' + w.id + '" data-key="' + w.id + '"', aria, pct);
   }
 
   var CAT_LABEL = { all: '전체', long: '장편', short: '중편·단편', essay: '산문·에세이', c50: '초단편' };
@@ -2456,6 +2597,7 @@ button:focus:not(:focus-visible) { outline: none; }
     var h = '<div class="cover-bar">' +
       '<button class="icon-btn" data-act="back-lib" aria-label="\uC11C\uC7AC">' + ICO.back + '</button>' +
       '<span style="flex:1 1 auto"></span>' +
+      (w.id === 'sori' ? langToggleHTML(false) : '') +
       '<button class="icon-btn" data-act="toc" aria-label="\uCC28\uB840">' + ICO.toc + '</button>' +
       '<button class="icon-btn" data-act="settings" aria-label="\uC124\uC815" style="font-family:var(--serif);font-size:14px">Aa</button>' +
       '</div>' +
@@ -2504,11 +2646,8 @@ button:focus:not(:focus-visible) { outline: none; }
     if (!w) return;
     var lib = $('library');
     if (lib.classList.contains('on')) S.libScroll = lib.scrollTop;
-    S.w = w;
-    S.read = false;
-    $('cover').innerHTML = '<div class="wrap">' + coverHTML(w, getPos(w)) + '</div>';
-    $('cover').scrollTop = 0;
-    show('cover');
+    if (id === 'sori') S.soriEn = false;
+    showCoverOf(w);
     if (id === 'munteok1' || id === 'munteok2') mEnsure(id);
   }
 
@@ -2535,13 +2674,14 @@ button:focus:not(:focus-visible) { outline: none; }
 
   function finHTML(w, ci) {
     var last = ci >= w.chs.length - 1;
+    var en = isEnWork(w);
     var h = '<div class="ch-fin"><p class="fin-mark">\u25C6</p>';
     if (last) {
-      h += '<button class="btn primary" data-act="back-cover">\uB2E4 \uC77D\uC5C8\uC2B5\uB2C8\uB2E4 \u00B7 \uCC45 \uD45C\uC9C0\uB85C</button>';
+      h += '<button class="btn primary" data-act="back-cover">' + (en ? 'Finished \u00B7 Back to cover' : '\uB2E4 \uC77D\uC5C8\uC2B5\uB2C8\uB2E4 \u00B7 \uCC45 \uD45C\uC9C0\uB85C') + '</button>';
     } else {
-      h += '<button class="btn primary" data-act="next">\uB2E4\uC74C \uC7A5 \u00B7 ' + esc(w.chs[ci + 1].t) + '</button>';
+      h += '<button class="btn primary" data-act="next">' + (en ? 'Next chapter \u00B7 ' : '\uB2E4\uC74C \uC7A5 \u00B7 ') + esc(w.chs[ci + 1].t) + '</button>';
     }
-    h += '<button class="btn ghost" data-act="toc" style="margin-top:9px">\uCC28\uB840 \uBCF4\uAE30</button>';
+    h += '<button class="btn ghost" data-act="toc" style="margin-top:9px">' + (en ? 'Contents' : '\uCC28\uB840 \uBCF4\uAE30') + '</button>';
     if (w.id === 'munteok1') {
       h += '<button class="btn ghost" data-act="mref" data-tab="notes" style="margin-top:9px">레퍼런스 · 미주 208개 · 해설 · 고증 · 참고문헌</button>';
     } else if (w.id === 'munteok2') {
@@ -2552,7 +2692,7 @@ button:focus:not(:focus-visible) { outline: none; }
   }
 
   function openReader(id, ci, frac) {
-    var w = workById(id);
+    var w = (id === 'sori' && S.soriEn && SORI.work) ? SORI.work : workById(id);
     if (!w) return;
     S.w = w;
     S.read = true;
@@ -2572,6 +2712,9 @@ button:focus:not(:focus-visible) { outline: none; }
     else if (w.id === 'yeseuga') paras = yParasHTML(w.chs[S.ci].p);
     else paras = parasHTML(w.chs[S.ci].p);
     body.innerHTML = headHTML(w, S.ci) + paras + finHTML(w, S.ci);
+    if (body.classList) body.classList.toggle('en', isEnWork(w));
+    body.setAttribute('lang', isEnWork(w) ? 'en' : 'ko');
+    if ($('rd-lang')) $('rd-lang').innerHTML = (w.id === 'sori') ? langToggleHTML(isEnWork(w)) : '';
     if (restore) {
       var max = sc.scrollHeight - sc.clientHeight;
       sc.scrollTop = max > 0 ? max * S.frac : 0;
@@ -2597,6 +2740,7 @@ button:focus:not(:focus-visible) { outline: none; }
   function jumpTo(ci) {
     S.ci = Math.max(0, Math.min(S.w.chs.length - 1, ci));
     S.frac = 0;
+    if (!$('reader').classList.contains('on')) { S.read = true; show('reader'); }
     renderChapter(false);
     savePos();
   }
@@ -2611,8 +2755,13 @@ button:focus:not(:focus-visible) { outline: none; }
     $('rd-name').innerHTML = '<b>' + esc(chapLabel(w, S.ci)) + '</b>';
     $('rd-prev').disabled = S.ci <= 0;
     $('rd-next').disabled = S.ci >= w.chs.length - 1;
-    $('rd-prev').textContent = '\uC774\uC804 ' + (w.unit || '\uC7A5');
-    $('rd-next').textContent = '\uB2E4\uC74C ' + (w.unit || '\uC7A5');
+    if (w.lang === 'en') {
+      $('rd-prev').textContent = 'Previous';
+      $('rd-next').textContent = 'Next';
+    } else {
+      $('rd-prev').textContent = '\uC774\uC804 ' + (w.unit || '\uC7A5');
+      $('rd-next').textContent = '\uB2E4\uC74C ' + (w.unit || '\uC7A5');
+    }
   }
 
   function updatePct() {
@@ -2631,7 +2780,7 @@ button:focus:not(:focus-visible) { outline: none; }
   function savePos() {
     var w = S.w;
     if (!w || !S.read) return;
-    LS.set('pos.' + w.id, { c: S.ci, f: Math.round(S.frac * 1000) / 1000, t: Date.now() });
+    LS.set(posKey(w), { c: S.ci, f: Math.round(S.frac * 1000) / 1000, t: Date.now() });
   }
 
   function scheduleSave() {
@@ -2644,6 +2793,17 @@ button:focus:not(:focus-visible) { outline: none; }
     var w = S.w;
     if (!w) return;
     var h = [], lastG = null, i, c;
+    if (w.lang === 'en') {
+      for (i = 0; i < w.chs.length; i++) {
+        c = w.chs[i];
+        var curEn = i === markCi;
+        h.push('<button class="toc-i toc-en' + (curEn ? ' cur' : '') + '" data-act="jump" data-ci="' + i + '">' +
+          '<span><em class="toc-k">' + esc(c.g) + '</em>' + esc(c.t) + '</span>' + (curEn ? '<i>' + esc(tagText) + '</i>' : '') + '</button>');
+      }
+      $('toc-body').innerHTML = h.join('');
+      $('toc-title').textContent = 'Contents';
+      return;
+    }
     for (i = 0; i < w.chs.length; i++) {
       c = w.chs[i];
       if (c.g && c.g !== lastG) {
@@ -2671,6 +2831,7 @@ button:focus:not(:focus-visible) { outline: none; }
       markCi = p ? p.c : -1;
       tag = '\uC77D\uB358 \uACF3';
     }
+    if (S.w && S.w.lang === 'en') tag = reading ? 'Reading now' : 'Last read';
     buildToc(markCi, tag);
     var sheet = $('sheet-toc');
     sheet.classList.add('on');
@@ -2746,6 +2907,7 @@ button:focus:not(:focus-visible) { outline: none; }
     else if (act === 'cemopen') { cemOpen(); }
     else if (act === 'cemresume') { cemResume(); }
     else if (act === 'resume') {
+      if (id === 'sori') S.soriEn = false;
       var w = workById(id), p = w ? getPos(w) : null;
       if (w && p) openReader(id, p.c, p.f); else if (w) openReader(id, 0, 0);
     }
@@ -2762,8 +2924,9 @@ button:focus:not(:focus-visible) { outline: none; }
     }
     else if (act === 'back-cover') {
       savePos();
-      openWork(S.w.id);
+      if (S.w && S.w.lang === 'en') showCoverOf(S.w); else openWork(S.w.id);
     }
+    else if (act === 'lang') { setSoriLang(node.getAttribute('data-v')); }
     else if (act === 'toc') { openToc(); }
     else if (act === 'close-sheet') { closeSheets(); }
     else if (act === 'jump') { closeSheets(); jumpTo(parseInt(node.getAttribute('data-ci'), 10) || 0); }
@@ -2852,7 +3015,7 @@ button:focus:not(:focus-visible) { outline: none; }
     if (!$('reader').classList.contains('on')) return;
     if (e.key === 'ArrowLeft') go(-1);
     else if (e.key === 'ArrowRight') go(1);
-    else if (e.key === 'Escape') { savePos(); openWork(S.w.id); }
+    else if (e.key === 'Escape') { savePos(); if (S.w && S.w.lang === 'en') showCoverOf(S.w); else openWork(S.w.id); }
   }, false);
 
   window.addEventListener('pagehide', function () { savePos(); jSavePos(); }, false);
@@ -4085,6 +4248,151 @@ button:focus:not(:focus-visible) { outline: none; }
       var p = cemPos();
       openReader(CEM.id, p ? p.c : 0, p ? p.f : 0);
     }, function () {});
+  }
+
+  /* ============================================================
+     『소리』 영문판 The Sound — KO | EN 전환 (영문 본문은 EN 을 누를 때만 불러온다)
+     ============================================================ */
+  var SORI = { data: null, work: null, loading: null, font: false, words: 0 };
+
+  function soriEnFont() {
+    if (SORI.font || document.getElementById('sori-en-font')) return;
+    SORI.font = true;
+    try {
+      var l = document.createElement('link');
+      l.id = 'sori-en-font';
+      l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap';
+      (document.head || document.documentElement).appendChild(l);
+    } catch (e) {}
+  }
+
+  function soriEnEnsure() {
+    if (SORI.work) return Promise.resolve(SORI.work);
+    if (SORI.loading) return SORI.loading;
+    SORI.loading = loadScript('sori-en.js').then(function () {
+      var D = (typeof window !== 'undefined') ? window.__SG_SORI_EN : null;
+      if (!D || !D.chapters || !D.chapters.length) throw new Error('sori-en chunk missing');
+      var ko = workById('sori'), chs = [], chars = 0, words = 0, i, j, p;
+      for (i = 0; i < D.chapters.length; i++) {
+        var c = D.chapters[i];
+        chs.push({ g: c.k, gsub: '', t: c.t, sub: '', kind: 'chapter', p: c.p });
+        for (j = 0; j < c.p.length; j++) { p = c.p[j]; chars += p.length; words += p.split(/\s+/).length; }
+      }
+      SORI.data = D;
+      SORI.words = words;
+      SORI.work = {
+        id: 'sori', en: '', lang: 'en', title: D.title || 'The Sound', short: D.title || 'The Sound',
+        sub: '', spine: ko ? ko.spine : '#3f5f8a', accent: ko ? ko.accent : '#9db8dd',
+        order: ko ? ko.order : 4, tag: 'Short story \u00B7 Complete', desc: '', note: '', pages: 0,
+        chars: chars, unit: 'chapter', chs: chs
+      };
+      soriEnFont();
+      return SORI.work;
+    });
+    SORI.loading.then(null, function () { SORI.loading = null; });
+    return SORI.loading;
+  }
+
+  function langToggleHTML(en) {
+    return '<span class="lang-seg" role="group" aria-label="\uC5B8\uC5B4 \u00B7 Language">' +
+      '<button type="button" class="ls-b' + (en ? '' : ' on') + '" data-act="lang" data-v="ko" aria-pressed="' + (en ? 'false' : 'true') + '" lang="ko">KO</button>' +
+      '<i aria-hidden="true"></i>' +
+      '<button type="button" class="ls-b' + (en ? ' on' : '') + '" data-act="lang" data-v="en" aria-pressed="' + (en ? 'true' : 'false') + '" lang="en">EN</button>' +
+      '</span>';
+  }
+
+  function coverEnHTML(w, pos) {
+    var D = SORI.data || {}, ko = workById('sori');
+    var pct = pos ? pctOf(w, pos.c, pos.f) : 0;
+    var words = SORI.words || 0;
+    var wfmt = String(words).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var min = Math.max(1, Math.round(words / 220));
+    var chs = '', i;
+    for (i = 0; i < w.chs.length; i++) {
+      chs += '<button type="button" class="en-ch" data-act="read" data-ci="' + i + '" data-f="0">' +
+        '<span class="ec-no">' + esc(w.chs[i].g) + '</span>' +
+        '<span class="ec-t">' + esc(w.chs[i].t) + '</span></button>';
+    }
+    return '<div class="cover-bar">' +
+      '<button class="icon-btn" data-act="back-lib" aria-label="Library">' + ICO.back + '</button>' +
+      '<span style="flex:1 1 auto"></span>' +
+      langToggleHTML(true) +
+      '<button class="icon-btn" data-act="toc" aria-label="Contents">' + ICO.toc + '</button>' +
+      '<button class="icon-btn" data-act="settings" aria-label="Reading settings" style="font-family:var(--serif);font-size:14px">Aa</button>' +
+      '</div>' +
+
+      '<div class="plate en" style="--sp:' + w.spine + '">' +
+        '<p class="p-kicker">Short Story \u00B7 Complete</p>' +
+        '<h1 class="p-t" lang="en">' + esc(w.title) + '</h1>' +
+        '<p class="p-e" lang="ko">' + esc(ko ? ko.title : '\uC18C\uB9AC') + '</p>' +
+        '<div class="p-rule"></div>' +
+        '<p class="p-a" lang="en">' + esc(D.author || 'Daniel N. Park') + '</p>' +
+        '<span class="stamp">\u5B8C</span>' +
+      '</div>' +
+
+      '<div class="cover-meta">' +
+        '<span>Short story \u00B7 Complete</span>' +
+        '<span>' + w.chs.length + ' chapters</span>' +
+        '<span>' + wfmt + ' words</span>' +
+        '<span>About ' + min + ' min</span>' +
+      '</div>' +
+
+      '<div class="en-toc"><p class="en-toc-h">Contents</p>' + chs + '</div>' +
+
+      (pos ? '<p class="cover-meta" style="margin-top:18px"><span style="color:var(--accent)">' +
+        esc(chapLabel(w, pos.c)) + ' \u00B7 ' + pct + '% read</span></p>' : '') +
+
+      '<div class="cover-actions">' +
+        '<button class="btn primary" data-act="read" data-ci="' + (pos ? pos.c : 0) + '" data-f="' + (pos ? pos.f : 0) + '">' +
+          (pos ? 'Continue reading \u00B7 ' + pct + '%' : 'Start reading') + '</button>' +
+        '<button class="btn ghost" data-act="toc">Contents</button>' +
+      '</div>' +
+      (pos ? '<div style="margin-top:9px"><button class="btn" data-act="read" data-ci="0" data-f="0" style="width:100%">Start from the beginning</button></div>' : '');
+  }
+
+  function renderCover() {
+    var w = S.w;
+    if (!w) return;
+    $('cover').innerHTML = '<div class="wrap">' + (w.lang === 'en' ? coverEnHTML(w, getPos(w)) : coverHTML(w, getPos(w))) + '</div>';
+    $('cover').scrollTop = 0;
+  }
+
+  function showCoverOf(w) {
+    if (!w) return;
+    S.w = w;
+    S.read = false;
+    renderCover();
+    show('cover');
+  }
+
+  function setSoriLang(v) {
+    var w = S.w;
+    if (!w || w.id !== 'sori') return;
+    var en = (v === 'en');
+    if ((w.lang === 'en') === en) return;
+    var inReader = $('reader').classList.contains('on');
+    var ci = S.ci, frac = S.frac;
+    if (S.read) savePos();
+    var apply = function () {
+      S.soriEn = en;
+      if (inReader) {
+        var nw = en ? SORI.work : workById('sori');
+        if (!nw) return;
+        S.w = nw;
+        S.read = true;
+        S.ci = Math.max(0, Math.min(nw.chs.length - 1, ci));
+        S.frac = frac || 0;
+        renderChapter(true);
+        savePos();
+      } else if ($('cover').classList.contains('on')) {
+        showCoverOf(en ? SORI.work : workById('sori'));
+      } else {
+        S.w = en ? SORI.work : workById('sori');
+      }
+    };
+    if (en && !SORI.work) soriEnEnsure().then(apply, function () {});
+    else apply();
   }
 
   boot();
