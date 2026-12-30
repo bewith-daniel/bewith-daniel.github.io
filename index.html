@@ -1496,6 +1496,7 @@ button:focus:not(:focus-visible) { outline: none; }
 /* 작가 소개 · 저작권 */
 .about .about-rule { height: 1px; background: var(--line); margin: 20px 0 18px; }
 .about .about-sign { font-family: var(--serif); font-size: 14px; color: var(--ink2); letter-spacing: 0.03em; margin-top: 4px; }
+.about .about-en { font-family: var(--serif); font-size: 13px; line-height: 1.8; color: var(--muted); letter-spacing: 0.005em; }
 .site-foot {
   margin: 28px 0 0;
   padding: 18px 0 8px;
@@ -2523,11 +2524,12 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     }
   };
 
-  var EN_EDITION = { sori: true, badak: true, yeseuga: true };
+  var EN_EDITION = { sori: true, badak: true, yeseuga: true, goyohan: true };
   var EN_SPECS = {
     sori: { file: 'sori-en.js', global: '__SG_SORI_EN' },
     badak: { file: 'badak-en.js', global: '__SG_BADAK_EN' },
-    yeseuga: { file: 'yeseuga-en.js', global: '__SG_YESEUGA_EN' }
+    yeseuga: { file: 'yeseuga-en.js', global: '__SG_YESEUGA_EN' },
+    goyohan: { file: 'goyohan-en.js', global: '__SG_GOYOHAN_EN' }
   };
 
   function coverCard(key, attrs, aria, pct) {
@@ -2649,15 +2651,9 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
 
     $('about').innerHTML =
       '<h2>작가 소개</h2>' +
-      '<p><b>서강 · Daniel N. Park</b>은 소설과 산문을 쓰는 작가입니다. 복음서가 침묵하는 예수의 유년과 공생애를 소설로 채운 『문턱을 넘기 전에』·『문턱을 넘어서』, 산문 『예수에 관하여』, 중편 『고요한 만남』과 단편 「소리」·「바닥을 닦는 사람」, 에세이 「예수가 쓰지 않은 것」, 초단편집 『여러 결의 이야기들』, 미스터리 장편 『의심의 도시』, 자전적 장편 『천등을 날리다』, 일제강점기 대하장편 『이름을 찍다』를 썼습니다.</p>' +
-      '<p>신앙과 삶의 물음, 여행에서 만난 장면, 도시의 의심과 두려움까지 — 서로 다른 결의 이야기를 쓰고 있습니다.</p>' +
+      '<p><b>서강(Daniel N. Park)</b>은 한국에서 디자인을 전공하고, 뉴질랜드 오클랜드로 이주해 대학에서 골프를 전공했다. 오래 쌓아 둔 습작들을 하나씩 소설로 완성하며, 여러 나라를 건너며 마주한 풍경과 시간을 그만의 언어로 옮기고 있다. 큰 사건의 정면보다 기록이 비워 둔 <b>이야기의 뒷면</b>, 미처 적히지 않은 사람의 숨결과 여운을 오래 들여다본다.</p>' +
       '<div class="about-rule"></div>' +
-      '<h2>이 서재에 대하여</h2>' +
-      '<p>완결된 작품을 원문 그대로 담았습니다. 문장은 한 글자도 바꾸지 않았고, 부·장 표시와 차례만 정리했습니다. ' +
-      (JESUS ? '『예수에 관하여』는 상권(프롤로그·제1부~제5부, 마흔일곱 편)과 하권(제6부~제10부, 마흔여덟 편·부록 1·2) 두 권으로 나뉘어 있고, 본문의 각주 번호를 누르면 그 자리에서 미주가 열립니다. ' : '') +
-      '『문턱을 넘기 전에』와 『문턱을 넘어서』에는 각 장의 미주와 배경 해설을 모은 레퍼런스가 함께 있습니다. ' +
-      (NSM ? '『이름을 찍다』는 1~4부 부 간지와 16장 본문, 권말 등장인물 54명 부록까지 원문 그대로 실었습니다.' : '') + '</p>' +
-      '<p>읽던 자리와 글자 크기, 종이의 색은 이 브라우저에만 저장되며 어디에도 보내지 않습니다. 모든 글은 무료로 읽을 수 있습니다.</p>';
+      '<p class="about-en" lang="en"><b>Daniel N. Park (Seogang)</b> studied design in Korea before moving to Auckland, New Zealand, where he majored in golf. Bringing years of quiet drafts into print one by one, he turns landscapes and moments gathered across many countries into a language of his own. Rather than the bright center of great events, he looks to the <b>unrecorded side of the story</b>—the breaths, gestures, and silences history left behind.</p>';
   }
 
   var MREF_BOX = {
@@ -4485,7 +4481,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       EN_BY_ID[id] = {
         id: id, en: '', lang: 'en', title: D.title || (ko ? ko.en : id), short: D.title || (ko ? ko.en : id),
         sub: D.subtitle || '', spine: ko ? ko.spine : '#3f5f8a', accent: ko ? ko.accent : '#9db8dd',
-        order: ko ? ko.order : 4, tag: (ko && ko.kind === 'essay' ? 'Essay \u00B7 Complete' : 'Short story \u00B7 Complete'),
+        order: ko ? ko.order : 4, tag: (ko && ko.kind === 'essay' ? 'Essay \u00B7 Complete' : (ko && String(ko.tag || '').indexOf('\uC911\uD3B8') === 0 ? 'Novella \u00B7 Complete' : 'Short story \u00B7 Complete')),
         desc: D.desc || '', note: '', pages: 0, notes: D.notes || null,
         chars: chars, unit: 'chapter', chs: chs, words: words, author: D.author || 'Daniel N. Park'
       };
@@ -4511,8 +4507,9 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     var wfmt = String(words).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     var min = Math.max(1, Math.round(words / 220));
     var isEssay = !!(ko && ko.kind === 'essay');
-    var kindKick = isEssay ? 'Essay' : 'Short Story';
-    var kindMeta = isEssay ? 'Essay \u00B7 Complete' : 'Short story \u00B7 Complete';
+    var isNovella = !!(ko && !isEssay && String(ko.tag || '').indexOf('\uC911\uD3B8') === 0);
+    var kindKick = isEssay ? 'Essay' : (isNovella ? 'Novella' : 'Short Story');
+    var kindMeta = isEssay ? 'Essay \u00B7 Complete' : (isNovella ? 'Novella \u00B7 Complete' : 'Short story \u00B7 Complete');
     var chs = '', i;
     for (i = 0; i < w.chs.length; i++) {
       chs += '<button type="button" class="en-ch" data-act="read" data-ci="' + i + '" data-f="0">' +
