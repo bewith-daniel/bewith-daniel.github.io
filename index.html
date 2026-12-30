@@ -2524,14 +2524,15 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     }
   };
 
-  var EN_EDITION = { sori: true, badak: true, yeseuga: true, goyohan: true, cheondeung: true, uisim: true };
+  var EN_EDITION = { sori: true, badak: true, yeseuga: true, goyohan: true, cheondeung: true, uisim: true, chodanpyeon50: true };
   var EN_SPECS = {
     sori: { file: 'sori-en.js', global: '__SG_SORI_EN' },
     badak: { file: 'badak-en.js', global: '__SG_BADAK_EN' },
     yeseuga: { file: 'yeseuga-en.js', global: '__SG_YESEUGA_EN' },
     goyohan: { file: 'goyohan-en.js', global: '__SG_GOYOHAN_EN' },
     cheondeung: { file: 'cheondeung-en.js', global: '__SG_CHEONDEUNG_EN' },
-    uisim: { file: 'uisim-en.js', global: '__SG_UISIM_EN' }
+    uisim: { file: 'uisim-en.js', global: '__SG_UISIM_EN' },
+    chodanpyeon50: { file: 'chodanpyeon50-en.js', global: '__SG_CHODANP50_EN' }
   };
 
   function coverCard(key, attrs, aria, pct) {
@@ -4477,7 +4478,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       var ko = workById(id), chs = [], chars = 0, words = 0, i, j, p;
       for (i = 0; i < D.chapters.length; i++) {
         var c = D.chapters[i];
-        chs.push({ g: c.k || '', gsub: '', t: c.t || '', sub: '', kind: 'chapter', p: c.p });
+        chs.push({ g: c.k || '', gsub: '', t: c.t || '', sub: c.sub || '', kind: 'chapter', p: c.p });
         for (j = 0; j < c.p.length; j++) { p = c.p[j]; chars += p.length; words += p.split(/\s+/).length; }
       }
       EN_BY_ID[id] = {
