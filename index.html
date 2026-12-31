@@ -2076,6 +2076,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
       </button>
       <div class="jbar-t" id="jbar-t">예수에 관하여</div>
+      <span class="rd-lang" id="jlang"></span>
       <button class="icon-btn" data-act="settings" aria-label="읽기 설정" style="font-family:var(--serif);font-size:14px">Aa</button>
     </div>
     <div id="jhead"></div>
@@ -2113,6 +2114,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
     </button>
     <div class="rd-name" id="jrd-name"></div>
+    <span class="rd-lang" id="jrd-lang"></span>
     <button class="icon-btn" data-act="jtoc" aria-label="차례">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
@@ -2291,6 +2293,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     if (typeof USMK !== 'undefined' && USMK && USMK.work && USMK.work.id === id) return USMK.work;
     if (typeof CEMK !== 'undefined' && CEMK && CEMK.work && CEMK.work.id === id) return CEMK.work;
     if (typeof NSMK !== 'undefined' && NSMK && NSMK.work && NSMK.work.id === id) return NSMK.work;
+    if (id === 'jesus1') return { id: 'jesus1', title: '예수에 관하여 · 상', short: '예수에 관하여 상', en: 'About Jesus · Vol. I', sub: '상권 · 제1부~제5부', spine: '#2f4a5c', accent: '#d6b57c', order: 0, kind: 'essay', tag: '산문 · 완결 · 상권', pages: 0, chars: 107747, chs: [], desc: '' };
     return null;
   }
 
@@ -2524,7 +2527,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     }
   };
 
-  var EN_EDITION = { sori: true, badak: true, yeseuga: true, goyohan: true, cheondeung: true, uisim: true, chodanpyeon50: true, munteok1: true, munteok2: true, namestamp: true };
+  var EN_EDITION = { sori: true, badak: true, yeseuga: true, goyohan: true, cheondeung: true, uisim: true, chodanpyeon50: true, munteok1: true, munteok2: true, namestamp: true, jesus1: true };
   var EN_SPECS = {
     sori: { file: 'sori-en.js', global: '__SG_SORI_EN' },
     badak: { file: 'badak-en.js', global: '__SG_BADAK_EN' },
@@ -2535,7 +2538,8 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     chodanpyeon50: { file: 'chodanpyeon50-en.js', global: '__SG_CHODANP50_EN' },
     munteok1: { file: 'munteok1-en.js', global: '__SG_MUNTEOK1_EN' },
     munteok2: { file: 'munteok2-en.js', global: '__SG_MUNTEOK2_EN' },
-    namestamp: { file: 'namestamp-en.js', global: '__SG_NAMESTAMP_EN' }
+    namestamp: { file: 'namestamp-en.js', global: '__SG_NAMESTAMP_EN' },
+    jesus1: { file: 'jesus1-en.js', global: '__SG_JESUS1_EN' }
   };
 
   function coverCard(key, attrs, aria, pct) {
@@ -2568,7 +2572,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
         (p > 0 ? '<span class="bk-prog" aria-hidden="true"><i style="width:' + p + '%"></i></span>' : '') +
       '</span>' +
       '<span class="bk-meta">' +
-        '<span class="lb-t">' + esc(c.label) + (EN_EDITION[key] ? '<span class="lb-en" aria-hidden="true">EN</span>' : '') + '</span>' +
+        '<span class="lb-t">' + esc(c.label) + ((EN_EDITION[key] || (key === 'jesus_sang' && EN_EDITION.jesus1)) ? '<span class="lb-en" aria-hidden="true">EN</span>' : '') + '</span>' +
         '<span class="lb-g">' + esc(c.meta) + (p > 0 ? ' · ' + p + '% 읽음' : '') + '</span>' +
       '</span>' +
     '</button>';
@@ -3328,6 +3332,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     var jp = getJPos(), op = jp ? J.byId[jp.item] : null;
     var sameVol = !!op && (op.kind === 'intro' ? true : op.vol === J.vol);
     var pct = (jp && sameVol) ? jPct(jp.item, jp.f) : 0;
+    if ($('jlang')) $('jlang').innerHTML = (J.vol === 'sang' && EN_EDITION.jesus1) ? langToggleHTML(false) : '';
     var h = '<div class="jvols" role="tablist" aria-label="권 선택">' +
       jVolTab('sang') + jVolTab('ha') + '</div>' +
       '<div class="plate" style="--sp:' + V.spine + '">' +
@@ -3425,6 +3430,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     if ($('jesus') && $('jesus').classList.contains('on')) J.homeScroll = $('jesus').scrollTop;
     show('jreader');
     $('jrd-name').innerHTML = '<b>' + esc(e.label) + '</b>';
+    if ($('jrd-lang')) $('jrd-lang').innerHTML = (J.vol === 'sang' && EN_EDITION.jesus1) ? langToggleHTML(false) : '';
     $('jrd-page').innerHTML = '<p class="jload">불러오는 중…</p>';
     $('jrd-pct').textContent = jPct(id, frac || 0) + '%';
     $('jrd-fill').style.width = jPct(id, frac || 0) + '%';
@@ -3501,6 +3507,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     $('jrd-pct').textContent = p + '%';
     $('jrd-ctr').textContent = jCtr(e);
     $('jrd-name').innerHTML = '<b>' + esc(e.label) + '</b>';
+    if ($('jrd-lang')) $('jrd-lang').innerHTML = (J.vol === 'sang' && EN_EDITION.jesus1) ? langToggleHTML(false) : '';
     var i = J.list.indexOf(e);
     var atEnd = i >= J.list.length - 1;
     $('jrd-prev').disabled = i <= 0;
@@ -4578,7 +4585,32 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     show('cover');
   }
 
+  function jEsusEnItem(ci) {
+    if (!JESUS) return null;
+    if (ci <= 0) return JESUS.prologue.id;
+    var k = 0, i, j, p;
+    for (i = 0; i < JESUS.parts.length; i++) { p = JESUS.parts[i]; for (j = 0; j < p.eps.length; j++) { k++; if (k === ci) return p.eps[j].id; } }
+    return JESUS.prologue.id;
+  }
+  function jEsusItemCi(item) {
+    if (!JESUS || !item) return 0;
+    if (item === JESUS.prologue.id) return 0;
+    var k = 1, i, j, p;
+    for (i = 0; i < JESUS.parts.length; i++) { p = JESUS.parts[i]; for (j = 0; j < p.eps.length; j++) { if (p.eps[j].id === item) return k; k++; } }
+    return 0;
+  }
+  function jUsEnOpen() {
+    if (!EN_EDITION.jesus1) return;
+    var jp = getJPos(), ci = 0;
+    if (jp && jp.item && jp.item !== 'intro') ci = jEsusItemCi(jp.item);
+    enEnsure('jesus1').then(function () { S.enView = true; openReader('jesus1', ci, 0); }, function () {});
+  }
   function setEnLang(v) {
+    if (v === 'en' && EN_EDITION.jesus1 && $('jesus').classList.contains('on')) { jUsEnOpen(); return; }
+    if (v === 'en' && EN_EDITION.jesus1 && $('jreader').classList.contains('on') && J.item) {
+      enEnsure('jesus1').then(function () { S.enView = true; openReader('jesus1', jEsusItemCi(J.item), 0); }, function () {});
+      return;
+    }
     var w = S.w;
     if (!w || !EN_EDITION[w.id]) return;
     var id = w.id, en = (v === 'en');
@@ -4586,6 +4618,12 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     var inReader = $('reader').classList.contains('on');
     var ci = S.ci, frac = S.frac;
     if (S.read) savePos();
+    if (id === 'jesus1' && !en) {
+      S.enView = false;
+      var it = jEsusEnItem(ci);
+      if (it) jOpenItem(it, frac || 0);
+      return;
+    }
     var apply = function () {
       S.enView = en;
       var nw = en ? EN_BY_ID[id] : workById(id);
