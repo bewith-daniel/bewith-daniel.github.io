@@ -2518,13 +2518,13 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     },
     namestamp: {
       img: 'name_stamp', kicker: '', title: ['이름을 찍다'],
-      en: '', sub: '경성·간도·상하이, 1926–1945',
+      en: 'Setting the Names', sub: '경성·간도·상하이, 1926–1945',
       label: '이름을 찍다', meta: '대하장편 · 16장', tz: 1,
       pal: { t: '#f2e8d5', k: '#d2a965', r: '#c49456', e: '#d8c8ad', s: '#d9c9ae', st: 'rgba(8,9,15,.58)', sb: 'rgba(9,6,5,.62)' }
     }
   };
 
-  var EN_EDITION = { sori: true, badak: true, yeseuga: true, goyohan: true, cheondeung: true, uisim: true, chodanpyeon50: true, munteok1: true, munteok2: true };
+  var EN_EDITION = { sori: true, badak: true, yeseuga: true, goyohan: true, cheondeung: true, uisim: true, chodanpyeon50: true, munteok1: true, munteok2: true, namestamp: true };
   var EN_SPECS = {
     sori: { file: 'sori-en.js', global: '__SG_SORI_EN' },
     badak: { file: 'badak-en.js', global: '__SG_BADAK_EN' },
@@ -2534,7 +2534,8 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     uisim: { file: 'uisim-en.js', global: '__SG_UISIM_EN' },
     chodanpyeon50: { file: 'chodanpyeon50-en.js', global: '__SG_CHODANP50_EN' },
     munteok1: { file: 'munteok1-en.js', global: '__SG_MUNTEOK1_EN' },
-    munteok2: { file: 'munteok2-en.js', global: '__SG_MUNTEOK2_EN' }
+    munteok2: { file: 'munteok2-en.js', global: '__SG_MUNTEOK2_EN' },
+    namestamp: { file: 'namestamp-en.js', global: '__SG_NAMESTAMP_EN' }
   };
 
   function coverCard(key, attrs, aria, pct) {
@@ -4431,7 +4432,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
   function nsPartHTML(c) {
     var h = '<div class="ch-part">' +
       '<p class="cp-no">' + esc(shortG(c.g)) + '</p>' +
-      '<h1 class="cp-t">〈' + esc(c.t) + '〉</h1>' +
+      '<h1 class="cp-t">' + (c.en ? esc(c.t) : '〈' + esc(c.t) + '〉') + '</h1>' +
       '<div class="orn"><i></i></div>' +
       (c.years ? '<p class="cp-yr">' + esc(c.years) + '</p>' : '') +
       (c.range ? '<p class="cp-range">' + esc(c.range) + '</p>' : '');
@@ -4480,13 +4481,13 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
       var ko = workById(id), chs = [], chars = 0, words = 0, i, j, p;
       for (i = 0; i < D.chapters.length; i++) {
         var c = D.chapters[i];
-        chs.push({ g: c.k || '', gsub: '', t: c.t || '', sub: c.sub || '', kind: 'chapter', p: c.p });
+        chs.push({ g: c.g || c.k || '', gsub: '', t: c.t || '', sub: c.sub || '', kind: c.kind || 'chapter', p: c.p || [], years: c.years || '', range: c.range || '', list: c.list || [], en: true });
         for (j = 0; j < c.p.length; j++) { p = c.p[j]; chars += p.length; words += p.split(/\s+/).length; }
       }
       EN_BY_ID[id] = {
         id: id, en: '', lang: 'en', title: D.title || (ko ? ko.en : id), short: D.title || (ko ? ko.en : id),
         sub: D.subtitle || '', spine: ko ? ko.spine : '#3f5f8a', accent: ko ? ko.accent : '#9db8dd',
-        order: ko ? ko.order : 4, tag: (ko && ko.kind === 'essay' ? 'Essay \u00B7 Complete' : (ko && String(ko.tag || '').indexOf('\uC911\uD3B8') === 0 ? 'Novella \u00B7 Complete' : (ko && String(ko.tag || '').indexOf('\uC7A5\uD3B8') === 0 ? 'Novel \u00B7 Complete' : 'Short story \u00B7 Complete'))),
+        order: ko ? ko.order : 4, tag: (ko && ko.kind === 'essay' ? 'Essay \u00B7 Complete' : (ko && String(ko.tag || '').indexOf('\uC911\uD3B8') === 0 ? 'Novella \u00B7 Complete' : (ko && (String(ko.tag || '').indexOf('\uC7A5\uD3B8') === 0 || ko.id === 'namestamp') ? 'Novel \u00B7 Complete' : 'Short story \u00B7 Complete'))),
         desc: D.desc || '', note: '', pages: 0, notes: D.notes || null,
         chars: chars, unit: 'chapter', chs: chs, words: words, author: D.author || 'Daniel N. Park'
       };
@@ -4513,7 +4514,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
     var min = Math.max(1, Math.round(words / 220));
     var isEssay = !!(ko && ko.kind === 'essay');
     var isNovella = !!(ko && !isEssay && String(ko.tag || '').indexOf('\uC911\uD3B8') === 0);
-    var isNovel = !!(ko && !isEssay && !isNovella && String(ko.tag || '').indexOf('\uC7A5\uD3B8') === 0);
+    var isNovel = !!(ko && !isEssay && !isNovella && (String(ko.tag || '').indexOf('\uC7A5\uD3B8') === 0 || ko.id === 'namestamp'));
     var kindKick = isEssay ? 'Essay' : (isNovella ? 'Novella' : (isNovel ? 'Novel' : 'Short Story'));
     var kindMeta = isEssay ? 'Essay \u00B7 Complete' : (isNovella ? 'Novella \u00B7 Complete' : (isNovel ? 'Novel \u00B7 Complete' : 'Short story \u00B7 Complete'));
     var chs = '', i;
@@ -4542,7 +4543,7 @@ button.toc-g.toc-part { display: flex; align-items: center; justify-content: spa
 
       '<div class="cover-meta">' +
         '<span>' + kindMeta + '</span>' +
-        '<span>' + w.chs.length + ' chapters</span>' +
+        '<span>' + (function () { var n = 0, k; for (k = 0; k < w.chs.length; k++) if (!w.chs[k].kind || w.chs[k].kind === 'chapter') n++; return n; })() + ' chapters</span>' +
         ((w.notes && w.notes.length) ? '<span>' + w.notes.length + ' notes</span>' : '') +
         '<span>' + wfmt + ' words</span>' +
         '<span>About ' + min + ' min</span>' +
